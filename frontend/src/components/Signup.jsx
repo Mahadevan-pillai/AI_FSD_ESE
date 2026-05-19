@@ -15,7 +15,7 @@ const Signup = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            const res = await axios.post('http://localhost:5000/api/auth/signup', { name, email, password });
+            const res = await axios.post('https://ai-fsd-ese-tszt.onrender.com/api/auth/signup', { name, email, password });
             login(res.data.token, res.data.user);
             navigate('/');
         } catch (err) {

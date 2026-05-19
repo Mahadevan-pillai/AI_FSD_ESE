@@ -29,7 +29,7 @@ const ComplaintRegistrationForm = () => {
         if (!formData.description) return;
         setLoadingAi(true);
         try {
-            const res = await axios.post('http://localhost:5000/api/ai/analyze', 
+            const res = await axios.post('https://ai-fsd-ese-tszt.onrender.com/api/ai/analyze', 
                 { description: formData.description },
                 { headers: { Authorization: `Bearer ${token}` } }
             );
@@ -46,7 +46,7 @@ const ComplaintRegistrationForm = () => {
         setSubmitting(true);
         setMessage('');
         try {
-            await axios.post('http://localhost:5000/api/complaints', 
+            await axios.post('https://ai-fsd-ese-tszt.onrender.com/api/complaints', 
                 { 
                     ...formData,
                     name: user.name,

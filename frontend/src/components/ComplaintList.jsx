@@ -13,7 +13,7 @@ const ComplaintList = () => {
     const fetchComplaints = async () => {
         setLoading(true);
         try {
-            let url = 'http://localhost:5000/api/complaints';
+            let url = 'https://ai-fsd-ese-tszt.onrender.com/api/complaints';
             if (filterCategory) {
                 url += `?category=${filterCategory}`;
             }
@@ -30,7 +30,7 @@ const ComplaintList = () => {
         if (!searchLocation) return fetchComplaints();
         setLoading(true);
         try {
-            const res = await axios.get(`http://localhost:5000/api/complaints/search?location=${searchLocation}`, {
+            const res = await axios.get(`https://ai-fsd-ese-tszt.onrender.com/api/complaints/search?location=${searchLocation}`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setComplaints(res.data);
@@ -43,7 +43,7 @@ const ComplaintList = () => {
 
     const handleStatusUpdate = async (id, newStatus) => {
         try {
-            await axios.put(`http://localhost:5000/api/complaints/${id}`, 
+            await axios.put(`https://ai-fsd-ese-tszt.onrender.com/api/complaints/${id}`, 
                 { status: newStatus },
                 { headers: { Authorization: `Bearer ${token}` } }
             );
